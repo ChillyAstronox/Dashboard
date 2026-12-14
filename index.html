@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ember — Dashboard</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0%25' stop-color='%23c4291b'/%3E%3Cstop offset='55%25' stop-color='%23ff4433'/%3E%3Cstop offset='100%25' stop-color='%23ff8a5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='%23000' d='M0 0h100v100H0z'/%3E%3Cpath fill='url(%23g)' d='M50 6c4 16-10 20-10 34 0 8 6 12 12 12 8 0 13-7 11-16 9 8 14 20 14 30 0 17-14 28-31 28S15 83 15 66c0-13 7-22 15-31 8-9 15-16 20-29z'/%3E%3C/svg%3E">
+<title>RiseDash</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23050a18'/%3E%3Cpath d='M22 68a28 28 0 0 1 56 0z' fill='%23ffb23e'/%3E%3Cpath d='M12 76h76M50 20v12M22 34l9 9M78 34l-9 9' stroke='%23ffb23e' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -336,9 +336,6 @@
   .xg5>div{display:flex;flex-direction:column;gap:4px;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.03);font-size:13px;}.xg5 .e{font-size:26px;}
   .xk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;}.xk .btn{padding:9px 0;text-align:center;}
   .xd{background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px;text-align:right;font-size:20px;min-height:44px;overflow:hidden;}
-  .breath{height:150px;display:flex;align-items:center;justify-content:center;position:relative;}
-  .breath .orb{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,var(--accent),var(--accent-dim));opacity:.8;transition:transform 4s ease-in-out;}
-  .breath .orb.p0,.breath .orb.p1{transform:scale(1.9);}.breath span{position:absolute;font-size:13px;font-weight:600;}
   .fl{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;}@media (max-width:920px){.fl{grid-template-columns:1fr;}}
   .fmap{height:360px;border-radius:14px;overflow:hidden;background:#111;position:relative;z-index:0;isolation:isolate;}
   .flist{max-height:300px;overflow-y:auto;margin-top:6px;}
@@ -470,10 +467,53 @@
   html .card[data-cs=neon]{border:1px solid var(--accent);border-radius:22px;box-shadow:0 0 18px var(--accent-glow),inset 0 0 14px color-mix(in srgb,var(--accent) 10%,transparent);}
   html .card[data-cs=sharp]{background:color-mix(in srgb,var(--bg-card-solid) calc(var(--ui-a2)*100%),transparent);border:1px solid var(--border-soft);border-left:3px solid var(--accent);border-radius:4px;box-shadow:none;}
   @media (max-width:700px){ #cvhint{display:none;} }
+
+  /* ---------- RiseDash: brand, edit mode, upcoming, Steam, seasons ---------- */
+  #brand{position:fixed;top:16px;left:18px;z-index:7;display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.03em;pointer-events:none;}
+  #brand svg{width:30px;height:30px;}
+  .card .rz,.card .wm,.card .rm{display:none;}
+  html.cv .card-head{cursor:default;} html.cv .card:hover{transform:none;}
+  html.editing .card .rz{display:block;opacity:.9;width:22px;height:22px;}
+  html.editing .card .wm{display:inline-block;}
+  html.editing .card .rm{display:inline-block;}
+  html.editing #world>.card{cursor:move;outline:2px dashed color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:-6px;}
+  html.editing .card-head{cursor:move;}
+  .head-btns{display:flex;gap:6px;margin-left:auto;padding-left:8px;}
+  #cvbar button.tx{width:auto;padding:0 14px;font:600 13px var(--font-display);border-radius:999px;white-space:nowrap;}
+  #cvbar button.on{background:var(--accent);color:#fff;}
+  #cvbar .edit-only{display:none;} html.editing #cvbar .edit-only{display:inline-block;}
+  #addMenu{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:61;display:none;flex-wrap:wrap;justify-content:center;gap:6px;width:min(520px,92vw);padding:14px;border-radius:18px;background:var(--bg-card-solid);border:1px solid var(--border-accent);box-shadow:0 20px 50px rgba(0,0,0,.5);}
+  #addMenu.open{display:flex;}
+  @media (max-width:700px){ .fab{bottom:80px;right:14px;} #brand span{display:none;} #cvbar{gap:0;} }
+
+  .up-next{padding:4px 0 12px;border-bottom:1px solid var(--border-soft);}
+  .up-next b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere;}
+  .up-count{font-family:var(--font-mono);font-size:30px;font-weight:700;color:var(--accent);margin:6px 0 2px;}
+  .up-list{max-height:130px;overflow-y:auto;}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+  .chips .xc{margin:0;padding:5px 11px;font-size:11.5px;} .chips .xc.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .st-list{overflow-y:auto;max-height:190px;scrollbar-width:thin;}
+  .st-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-soft);text-decoration:none;color:var(--text-primary);font-size:12.5px;}
+  .st-row:hover{color:var(--accent);}
+  .st-row img{width:64px;height:30px;object-fit:cover;border-radius:5px;flex-shrink:0;}
+  .st-row>span[title]{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .disc{font:700 11px var(--font-mono);background:#4c6b22;color:#c4f56a;padding:2px 6px;border-radius:5px;white-space:nowrap;}
+  .price{font-family:var(--font-mono);font-weight:700;white-space:nowrap;}
+  .was{text-decoration:line-through;color:var(--text-tertiary);font-weight:400;margin-right:6px;}
+  .st-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .st-meta.status-pill{display:flex;}
+  .add-event-form .row input{min-width:0;}
+  .st-extra{display:none;} .st-big .st-extra{display:block;}
+  .st-big .tiles{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));}
+
+  #season-back,#season-front{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;}
+  #season-back{z-index:1;} #season-front{z-index:3;}
 </style>
 </head>
 <body>
   <div class="grain"></div>
+  <div id="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 68a28 28 0 0 1 56 0z" fill="#ffb23e"/><path d="M12 76h76M50 20v12M22 34l9 9M78 34l-9 9" stroke="#ffb23e" stroke-width="7" stroke-linecap="round"/></svg><span>RiseDash</span></div>
   <div class="ember-orb" id="emberOrb"></div>
 
   <div class="app">
@@ -565,6 +605,10 @@
 
         <div class="pane active" data-pane="theme">
           <div class="field-group">
+            <label>Season effects</label>
+            <select class="width-select" id="seasonSelect"><option value="auto">Auto (follows the date)</option><option value="spring">Spring petals</option><option value="summer">Summer sun</option><option value="fall">Fall wind and leaves</option><option value="winter">Winter snow</option><option value="off">Off</option></select>
+          </div>
+          <div class="field-group">
             <label>Your name (for greeting)</label>
             <input type="text" id="nameInput" placeholder="e.g. Alex" maxlength="30">
           </div>
@@ -606,7 +650,7 @@
         <div class="pane" data-pane="layout">
           <div class="field-group">
             <label>Canvas</label>
-            <div class="hint">Drag a widget's title bar to move it and its bottom-right corner to resize (both snap to the grid). Use ✦ on a widget to style it. Scroll or pinch to zoom, drag the background to pan, double-click a widget to fly into it — zoom in far enough and widgets reveal sub-widgets (Twitch shows live stream previews). Hold Alt while scrolling to scroll inside a widget. Press 0 to fit everything.</div>
+            <div class="hint">Widgets stay locked until you press Edit (or E). In edit mode, drag to move, pull the bottom-right corner to resize, ✦ to style and ✕ to remove. Scroll or pinch to zoom, drag the background to pan, double-click a widget to fly into it — zoom until a widget fills the screen to reveal its sub-widgets. Over a readable list, scrolling moves the list; use Ctrl + scroll, pinch or the − button to zoom. Press 0 to fit everything.</div>
             <div class="btn-row" style="margin-top:8px;"><button class="btn" id="cvArrange">Auto-arrange</button><button class="btn" id="cvFit">Fit to screen</button></div>
           </div>
           <div class="field-group">
@@ -698,9 +742,9 @@
     name: "", cardStyle:"glass", customLayouts:[], x:{},
     theme: { preset: "ember", accent: "#ff4433", bg: "#0c0908", glowColor: "#ff4433", glowIntensity: 55 },
     layout: {
-      order: ["weather","calendar","twitch","notes","todo","pomodoro","worldclock","links","habits","quote","moon","forecast","airquality","crypto","hackernews","device","countdown","calculator","breathing"],
-      visible: { weather:true, calendar:true, twitch:true, notes:true,todo:false,pomodoro:false,worldclock:false,links:false,habits:false,quote:false,moon:false,forecast:false,airquality:false,crypto:false,hackernews:false,device:false,countdown:false,calculator:false,breathing:false },
-      widths: { weather:4, calendar:8, twitch:7, notes:5,todo:4,pomodoro:4,worldclock:4,links:4,habits:4,quote:4,moon:4,forecast:8,airquality:4,crypto:4,hackernews:6,device:4,countdown:4,calculator:4,breathing:4 },
+      order: ["weather","calendar","twitch","notes","countdown","steam","links","habits","quote","moon","forecast","airquality","crypto","hackernews","calculator"],
+      visible: { weather:true, calendar:true, twitch:true, notes:true, countdown:true, steam:true, links:false,habits:false,quote:false,moon:false,forecast:false,airquality:false,crypto:false,hackernews:false,calculator:false },
+      widths: { weather:4, calendar:8, twitch:7, notes:5, countdown:4, steam:8, links:4,habits:4,quote:4,moon:4,forecast:8,airquality:4,crypto:4,hackernews:6,calculator:4 },
       clock24: false,
       clockSecs: false
     },
@@ -1269,7 +1313,7 @@
     const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = "ember-dashboard-data.json";
+    a.href = url; a.download = "risedash-data.json";
     a.click();
     URL.revokeObjectURL(url);
   });
@@ -1283,7 +1327,7 @@
         const imported = JSON.parse(reader.result);
         state = reconcileLayout(deepMerge(structuredClone(DEFAULT_STATE), imported));
         save(true);
-        renderEverything();
+        renderEverything(); applySeason();
         alert("Data imported successfully.");
       }catch(err){ alert("Couldn't read that file — make sure it's a valid export from this dashboard."); }
     };
@@ -1293,7 +1337,7 @@
     if(!confirm("This clears all settings, events and notes stored in this browser. Continue?")) return;
     state = structuredClone(DEFAULT_STATE);
     save(true);
-    renderEverything();
+    renderEverything(); applySeason();
   });
 
   /* ============ INIT ============ */
@@ -1334,10 +1378,10 @@
   /* Layout presets: key order = display order, value = column width */
   const LAYOUTS={
     default:["Default",{weather:4,calendar:8,twitch:7,notes:5}],
-    focus:["Focus",{todo:5,pomodoro:4,breathing:3,notes:7,countdown:5}],
-    productivity:["Productivity",{calendar:8,todo:4,notes:6,habits:3,pomodoro:3,links:12}],
-    data:["Data hub",{weather:4,forecast:8,crypto:4,airquality:4,device:4,hackernews:12}],
-    chill:["Chill",{quote:6,moon:3,breathing:3,weather:4,calculator:4,worldclock:4}],
+    focus:["Focus",{calendar:8,countdown:4,notes:8}],
+    productivity:["Productivity",{calendar:8,countdown:4,notes:6,habits:4,links:12}],
+    data:["Data hub",{weather:4,forecast:8,crypto:4,airquality:4,steam:8,hackernews:12}],
+    chill:["Chill",{quote:6,moon:3,weather:4,calculator:4,steam:8}],
     minimal:["Minimal",{weather:4,notes:8}],
     everything:["Everything",null]
   };
@@ -1369,38 +1413,6 @@
   const needLoc=wb=>{ wb.innerHTML='<div class="xm">Set a location in Settings → Weather.</div>'; };
   const fail=(wb,t)=>{ wb.innerHTML='<div class="xm">'+t+' unavailable right now.</div>'; };
   const pad=n=>String(n).padStart(2,"0");
-
-  /* ---------- 1. To-do ---------- */
-  def("todo","✅","To-do",wb=>{
-    wb.innerHTML='<div class="xr"><input class="xi" maxlength="120" placeholder="Add a task…"><button class="btn">+</button></div><div class="xlist"></div>';
-    const i=$("input",wb), L=$(".xlist",wb);
-    const draw=()=>{ L.innerHTML=xs("todo",[]).map((t,n)=>`<div class="xl"><input type="checkbox" data-c="${n}" ${t.d?"checked":""}><span class="${t.d?"done":""}">${esc(t.t)}</span><b data-r="${n}">✕</b></div>`).join("")||'<div class="xm">All clear 🎉</div>'; };
-    const add=()=>{ if(!i.value.trim()) return; xs("todo",[]).push({t:i.value.trim(),d:0}); i.value=""; sv(); draw(); };
-    $(".btn",wb).onclick=add; i.onkeydown=e=>{ if(e.key==="Enter") add(); };
-    L.onclick=e=>{ const a=xs("todo",[]), t=e.target.dataset;
-      if(t.c!==undefined) a[t.c].d=e.target.checked?1:0; else if(t.r!==undefined) a.splice(t.r,1); else return; sv(); draw(); };
-    draw();
-  });
-
-  /* ---------- 2. Pomodoro ---------- */
-  def("pomodoro","🍅","Pomodoro",wb=>{
-    let mode=0,left=1500,run=null; const M=[1500,300,900];
-    wb.innerHTML='<div class="xb">25:00</div><div class="xr c"><button class="btn" data-m="0">Focus</button><button class="btn" data-m="1">Short</button><button class="btn" data-m="2">Long</button></div><div class="xr c"><button class="btn accent" data-go>Start</button><button class="btn" data-rs>Reset</button></div>';
-    const t=$(".xb",wb), go=$("[data-go]",wb);
-    const draw=()=>{ t.textContent=pad(Math.floor(left/60))+":"+pad(left%60); };
-    const stop=()=>{ clearInterval(run); run=null; go.textContent="Start"; };
-    go.onclick=()=>{ if(run) return stop(); go.textContent="Pause";
-      run=setInterval(()=>{ if(--left<=0){ left=0; stop(); document.title="⏰ Time's up!"; setTimeout(()=>document.title="Ember — Dashboard",6000); } draw(); },1000); };
-    $("[data-rs]",wb).onclick=()=>{ stop(); left=M[mode]; draw(); };
-    wb.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ mode=+b.dataset.m; stop(); left=M[mode]; draw(); });
-  });
-
-  /* ---------- 3. World clocks ---------- */
-  def("worldclock","🌍","World clocks",wb=>{
-    const Z=[["Los Angeles","America/Los_Angeles"],["New York","America/New_York"],["London","Europe/London"],["Dubai","Asia/Dubai"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"]];
-    const draw=()=>{ wb.innerHTML=Z.map(([n,z])=>`<div class="xl"><span>${n}</span><span class="xmono">${new Date().toLocaleTimeString([],{timeZone:z,hour:"numeric",minute:"2-digit",hour12:!state.layout.clock24})}</span></div>`).join(""); };
-    return [draw,1000];
-  });
 
   /* ---------- 4. Quick links ---------- */
   def("links","🔗","Quick links",wb=>{
@@ -1477,24 +1489,102 @@
     return [go,600000];
   });
 
-  /* ---------- 12. Device ---------- */
-  def("device","💻","This device",wb=>{
-    const go=async()=>{ let b="n/a"; try{ const t=await navigator.getBattery(); b=Math.round(t.level*100)+"%"+(t.charging?" ⚡":""); }catch(e){}
-      const c=navigator.connection||{};
-      wb.innerHTML=[["Battery",b],["Network",navigator.onLine?(c.effectiveType||"online").toUpperCase():"Offline"],["Screen",screen.width+"×"+screen.height],["CPU cores",navigator.hardwareConcurrency||"?"],["Memory",navigator.deviceMemory?navigator.deviceMemory+" GB":"n/a"],["Timezone",Intl.DateTimeFormat().resolvedOptions().timeZone]]
-        .map(r=>`<div class="xl"><span class="xm">${r[0]}</span><span class="xmono">${r[1]}</span></div>`).join(""); };
-    return [go,30000];
+  /* ---------- Upcoming events (from the calendar) ---------- */
+  function eventWhen(date,time){
+    const m=String(time||"").trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?\s*(?:m\.?)?)?/i);
+    let h=0,min=0,timed=false;
+    if(m&&(m[2]||m[3])){
+      h=+m[1]; min=+(m[2]||0); const ap=(m[3]||"").toLowerCase();
+      if(ap) h=(h%12)+(ap==="p"?12:0);
+      timed=h<24&&min<60;
+    }
+    const d=new Date(date+"T00:00:00"); if(timed) d.setHours(h,min);
+    return {at:d,timed};
+  }
+  function upcoming(){
+    const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()), out=[];
+    Object.entries(state.calendarEvents).forEach(([date,list])=>list.forEach(ev=>{
+      const w=eventWhen(date,ev.time);
+      if(w.timed ? w.at>now : w.at>=today) out.push({title:ev.title,time:ev.time,at:w.at,timed:w.timed});
+    }));
+    return out.sort((a,b)=>a.at-b.at);
+  }
+  function until(e){
+    const now=new Date();
+    if(!e.timed){
+      const n=Math.round((e.at-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+      return n===0?"Today":n===1?"Tomorrow":n+" days";
+    }
+    const s=Math.max(0,Math.floor((e.at-now)/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+    return d?`${d}d ${h}h ${m}m`:`${pad(h)}:${pad(m)}:${pad(s%60)}`;
+  }
+  const whenText=e=>e.at.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})+(e.time?" at "+esc(e.time):"");
+  def("countdown","⏳","Upcoming events",wb=>{
+    let last="";
+    const draw=()=>{
+      const a=upcoming();
+      const html=!a.length ? '<div class="xm">Nothing coming up. Add an event in the Calendar widget and its countdown appears here.</div>'
+        : `<div class="up-next"><b>${esc(a[0].title)}</b><div class="up-count">${until(a[0])}</div><div class="xm">${whenText(a[0])}</div></div><div class="up-list">`
+          +a.slice(1,20).map(e=>`<div class="xl"><span>${esc(e.title)}<br><span class="xm">${whenText(e)}</span></span><span class="xmono">${until(e)}</span></div>`).join("")+"</div>";
+      if(html!==last){ const sc=$(".up-list",wb), y=sc?sc.scrollTop:0; wb.innerHTML=last=html; const n=$(".up-list",wb); if(n) n.scrollTop=y; }
+    };
+    draw(); return [draw,1000];
   });
 
-  /* ---------- 13. Countdown ---------- */
-  def("countdown","⏳","Countdown",wb=>{
-    const draw=()=>{ const c=xs("cd",{n:"",d:""});
-      if(!c.d){ wb.innerHTML='<div class="xm">No event set.</div><button class="btn" data-set style="margin-top:10px">Set event</button>'; return; }
-      const ms=new Date(c.d+"T00:00")-Date.now(), a=Math.abs(ms);
-      wb.innerHTML=`<div class="xm" style="text-align:center">${esc(c.n)}</div><div class="xb">${Math.floor(a/864e5)}d ${Math.floor(a%864e5/36e5)}h ${Math.floor(a%36e5/6e4)}m</div><div class="xm" style="text-align:center">${ms<0?"ago":"to go"}</div><button class="btn" data-set style="margin-top:10px">Change</button>`; };
-    wb.onclick=e=>{ if(!("set" in e.target.dataset)) return; const n=prompt("Event name:"), d=n&&prompt("Date (YYYY-MM-DD):");
-      if(d&&!isNaN(new Date(d+"T00:00"))){ state.x.cd={n,d}; sv(); draw(); } };
-    return [draw,30000];
+  /* ---------- Steam sales ---------- */
+  const ST={sort:"Deal Rating",items:[],page:0,busy:false,done:false,error:false,gen:0};
+  const ST_SORTS=[["Deal Rating","Top deals"],["Savings","Biggest discount"],["Reviews","Best reviewed"]];
+  async function steamLoad(reset){
+    if(reset){ ST.gen++; ST.items=[]; ST.page=0; ST.done=false; ST.busy=false; }
+    if(ST.busy||ST.done) return;
+    const gen=ST.gen; ST.busy=true; ST.error=false; steamDraw();
+    try{
+      const res=await fetch(`https://www.cheapshark.com/api/1.0/deals?storeID=1&onSale=1&pageSize=30&pageNumber=${ST.page}&sortBy=${encodeURIComponent(ST.sort)}`);
+      if(!res.ok) throw new Error(res.status);
+      const data=await res.json(); if(gen!==ST.gen) return;
+      const seen=new Set(ST.items.map(d=>d.gameID));
+      ST.items.push(...data.filter(d=>!seen.has(d.gameID))); ST.page++;
+      if(data.length<30||ST.page>=10) ST.done=true;
+    }catch(e){ if(gen!==ST.gen) return; ST.error=true; }
+    ST.busy=false; steamDraw();
+  }
+  const stUrl=d=>"https://www.cheapshark.com/redirect?dealID="+d.dealID;   /* dealID arrives already URL-encoded */
+  const stPrice=d=>`<span class="price"><span class="was">$${(+d.normalPrice).toFixed(2)}</span>$${(+d.salePrice).toFixed(2)}</span>`;
+  const stOff=d=>`<span class="disc">-${Math.round(+d.savings)}%</span>`;
+  const stStatus=()=>ST.error?'<div class="xm" style="padding:10px 0">Couldn’t load sales. <button class="btn" data-retry>Retry</button></div>'
+    :ST.busy?'<div class="xm" style="padding:10px 0">Loading…</div>':ST.done&&!ST.items.length?'<div class="xm">No sales found.</div>':"";
+  const stChips=()=>'<div class="chips">'+ST_SORTS.map(([k,n])=>`<button class="xc ${ST.sort===k?"on":""}" data-sort="${k}">${n}</button>`).join("")+"</div>";
+  function steamDraw(){
+    const el=$("#widget-steam"); if(!el) return;
+    const wb=$(".wb",el), list=$(".st-list",wb);
+    if(list){
+      $(".chips",wb).outerHTML=stChips();
+      const y=list.scrollTop;
+      list.innerHTML=ST.items.map(d=>`<a class="st-row" href="${qa(stUrl(d))}" target="_blank" rel="noopener"><img loading="lazy" src="${qa(d.thumb)}" alt=""><span title="${qa(d.title)}">${esc(d.title)}</span>${stOff(d)}${stPrice(d)}</a>`).join("")+stStatus();
+      list.scrollTop=y;
+    }
+    const sub=$(".sub",el); if(sub&&sub._built) steamSubDraw(sub);
+  }
+  function steamSubDraw(b){
+    $(".chips",b).outerHTML=stChips();
+    const y=b.scrollTop, g=$(".tiles",b);
+    if(g.children.length>ST.items.length) g.innerHTML="";
+    /* append only new tiles so covers don't flicker and scroll position holds */
+    g.insertAdjacentHTML("beforeend",ST.items.slice(g.children.length).map(d=>{
+      const img=d.steamAppID?`https://cdn.cloudflare.steamstatic.com/steam/apps/${encodeURIComponent(d.steamAppID)}/header.jpg`:d.thumb;
+      return `<a class="tile" href="${qa(stUrl(d))}" target="_blank" rel="noopener"><img loading="lazy" src="${qa(img)}" data-fb="${qa(d.thumb)}" alt=""><b>${esc(d.title)}</b><div class="st-meta">${stOff(d)}${stPrice(d)}</div><span class="st-extra xm">${+d.steamRatingPercent?esc(d.steamRatingText||"")+" ("+d.steamRatingPercent+"% of "+(+d.steamRatingCount).toLocaleString()+")":"No Steam reviews yet"}${+d.metacriticScore?" · Metacritic "+d.metacriticScore:""}</span></a>`;
+    }).join(""));
+    g.querySelectorAll("img[data-fb]").forEach(i=>{ i.onerror=()=>{ i.onerror=null; i.src=i.dataset.fb; }; });
+    $(".st-status",b).innerHTML=stStatus();
+    b.scrollTop=y;
+  }
+  const stClick=e=>{ const t=e.target.closest("[data-sort],[data-retry]"); if(!t) return;
+    if(t.dataset.sort){ ST.sort=t.dataset.sort; document.querySelectorAll("#widget-steam .sub,#widget-steam .st-list").forEach(x=>x.scrollTop=0); steamLoad(true); } else steamLoad(false); };
+  const stScroll=e=>{ const s=e.target; if(s.scrollHeight-s.scrollTop-s.clientHeight<200&&!ST.error) steamLoad(false); };
+  def("steam","🎮","Steam sales",wb=>{
+    wb.innerHTML=stChips()+'<div class="st-list"></div><div class="xm" style="margin-top:8px">Prices in USD via CheapShark · <a href="https://store.steampowered.com/charts/topselling" target="_blank" rel="noopener" style="color:var(--ember)">Steam’s best sellers</a></div>';
+    wb.addEventListener("click",stClick); $(".st-list",wb).addEventListener("scroll",stScroll);
+    return [()=>steamLoad(true),30*60*1000];
   });
 
   /* ---------- 14. Calculator ---------- */
@@ -1504,14 +1594,6 @@
     wb.onclick=e=>{ const k=e.target.dataset.k; if(!k) return;
       if(k==="C") ex=""; else if(k==="="){ try{ if(/^[\d+\-*/().%\s]+$/.test(ex)) ex=String(+(Function('"use strict";return('+ex+')')()).toFixed(10)); }catch(_){ ex="Error"; } }
       else ex=(ex==="Error"?"":ex)+k; D.textContent=ex||"0"; };
-  });
-
-  /* ---------- 15. Breathing ---------- */
-  def("breathing","🫁","Box breathing",wb=>{
-    wb.innerHTML='<div class="breath"><div class="orb"></div><span>Ready</span></div><button class="btn accent" style="margin-top:8px">Start</button>';
-    let t=null; const o=$(".orb",wb), s=$("span",wb), b=$("button",wb), P=["Inhale","Hold","Exhale","Hold"];
-    b.onclick=()=>{ if(t){ clearInterval(t); t=null; o.className="orb"; s.textContent="Ready"; b.textContent="Start"; return; }
-      let i=0; const step=()=>{ s.textContent=P[i%4]; o.className="orb p"+(i%4); i++; }; step(); t=setInterval(step,4000); b.textContent="Stop"; };
   });
 
   /* ---- transparency / motion settings ---- */
@@ -1528,7 +1610,7 @@
   const H=document.documentElement; H.classList.add("cv");
   if(state.x.pv!==2){ state.x.pv=2; Object.assign(state.theme,{preset:"blue",accent:"#3b82f6",bg:"#050a18",glowColor:"#3b82f6"}); sv(); }
   const CV=()=>xs("cv",{tx:0,ty:0,s:1,pos:{},th:{},init:0});
-  const G=40, DH={weather:200,calendar:360,twitch:280,notes:320,forecast:240,hackernews:360,crypto:240,worldclock:280};
+  const G=40, DH={weather:200,calendar:360,twitch:280,notes:320,forecast:240,hackernews:360,crypto:240,steam:340,countdown:340};
   const hero=$(".hero"), vp=document.createElement("div"), world=document.createElement("div");
   vp.id="vp"; world.id="world"; vp.appendChild(world); document.body.append(hero,vp);
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), snap=v=>Math.round(v/G)*G;
@@ -1538,7 +1620,7 @@
   /* toolbar + hint */
   const bar=document.createElement("div"); bar.id="cvbar";
   bar.innerHTML='<button data-z="-" title="Zoom out (-)">−</button><span id="zpct">100%</span><button data-z="+" title="Zoom in (+)">+</button><button data-a="fit" title="Fit all (0)">⤢</button><button data-a="arr" title="Auto-arrange">▦</button>';
-  const tip=document.createElement("div"); tip.id="cvhint"; tip.textContent="Drag to pan · scroll to zoom · drag a title bar to move · double-click a widget to zoom in";
+  const tip=document.createElement("div"); tip.id="cvhint"; tip.textContent="Drag to pan · scroll to zoom · press Edit to move widgets";
   document.body.append(bar,tip); setTimeout(()=>tip.classList.add("gone"),8000);
 
   /* view */
@@ -1562,6 +1644,8 @@
   /* cards: placement, grid, themes */
   function initCard(el){ if(el._cv) return; el._cv=1; const h=$(".card-head",el);
     if(h){ const b=document.createElement("button"); b.className="card-action wm"; b.title="Style this widget"; b.textContent="✦"; h.appendChild(b); }
+    if(h){ const x=document.createElement("button"); x.className="card-action rm"; x.title="Remove this widget"; x.textContent="✕"; h.appendChild(x);
+      const box=document.createElement("div"); box.className="head-btns"; box.append(...h.querySelectorAll(":scope>.wm,:scope>.rm")); h.appendChild(box); }
     const z=document.createElement("i"); z.className="rz"; el.appendChild(z);
     const sb=document.createElement("div"); sb.className="sub"; el.appendChild(sb); }
   function fitSub(el){ const sb=$(".sub",el); if(!sb) return; const f=Math.max(.05,(el.clientWidth-28)/960);
@@ -1593,14 +1677,20 @@
     ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); hideMenu();
     if(ptr.size===2){ mode="pinch"; const [a,b]=[...ptr.values()]; pin={d:Math.hypot(a.x-b.x,a.y-b.y),s:CV().s}; return; }
     const t=e.target, card=t.closest(".card"), c=CV(); if(card) card.style.zIndex=++zTop;
+    const sc=e.pointerType==="touch"&&card&&!editing&&scroller(t);
+    if(sc){ mode="scroll"; d0={y:e.clientY,top:sc.scrollTop,el:sc,k:card.dataset.widget}; return; }
     if(e.button===1||!card){ mode="pan"; vp.classList.add("pan"); d0={x:e.clientX,y:e.clientY,tx:c.tx,ty:c.ty}; vp.setPointerCapture(e.pointerId); cancelAnimationFrame(fl); return; }
     const k=card.dataset.widget, p=c.pos[k]; if(!p) return;
+    if(!editing){ /* locked: dragging a title bar just pans the canvas */
+      if(t.closest(".card-head")&&!t.closest("button,input,select,a")){ mode="pan"; vp.classList.add("pan"); d0={x:e.clientX,y:e.clientY,tx:c.tx,ty:c.ty}; vp.setPointerCapture(e.pointerId); cancelAnimationFrame(fl); }
+      return; }
     if(t.closest(".rz")){ mode="resize"; d0={x:e.clientX,y:e.clientY,w:p.w,h:p.h,k}; vp.setPointerCapture(e.pointerId); }
-    else if(t.closest(".card-head")&&!t.closest("button,input,select,a")){ mode="drag"; d0={x:e.clientX,y:e.clientY,px:p.x,py:p.y,k}; vp.setPointerCapture(e.pointerId); card.classList.add("dragging"); }
+    else if(!t.closest("button,input,select,textarea,a,label,.cal-day,.tile")){ e.preventDefault(); mode="drag"; d0={x:e.clientX,y:e.clientY,px:p.x,py:p.y,k}; vp.setPointerCapture(e.pointerId); card.classList.add("dragging"); }
   });
   vp.addEventListener("pointermove",e=>{
     if(ptr.has(e.pointerId)) ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); const c=CV();
     if(mode==="pinch"&&ptr.size>=2){ const [a,b]=[...ptr.values()], d=Math.hypot(a.x-b.x,a.y-b.y); zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pin.s*d/pin.d/c.s); }
+    else if(mode==="scroll"){ const card=d0.el.closest(".card"), k=d0.el.classList.contains("sub")?(card.clientWidth-28)/960:1; d0.el.scrollTop=d0.top-(e.clientY-d0.y)/(c.s*k); }
     else if(mode==="pan"){ c.tx=d0.tx+e.clientX-d0.x; c.ty=d0.ty+e.clientY-d0.y; applyView(); }
     else if(mode==="drag"){ const p=c.pos[d0.k]; p.x=snap(d0.px+(e.clientX-d0.x)/c.s); p.y=snap(d0.py+(e.clientY-d0.y)/c.s); applyPos(d0.k); saveSoon(); }
     else if(mode==="resize"){ const p=c.pos[d0.k]; p.w=Math.max(200,snap(d0.w+(e.clientX-d0.x)/c.s)); p.h=Math.max(120,snap(d0.h+(e.clientY-d0.y)/c.s)); applyPos(d0.k); schedLevels(); saveSoon(); }
@@ -1608,9 +1698,16 @@
   const up=e=>{ ptr.delete(e.pointerId); if(mode==="pinch"){ if(ptr.size<2) mode=null; return; }
     if(mode){ mode=null; vp.classList.remove("pan"); world.querySelectorAll(".dragging").forEach(x=>x.classList.remove("dragging")); saveSoon(); } };
   vp.addEventListener("pointerup",up); vp.addEventListener("pointercancel",up);
-  vp.addEventListener("wheel",e=>{ if(e.altKey&&e.target.closest(".card")) return; e.preventDefault(); cancelAnimationFrame(fl);
+  function scroller(t){ const card=t.closest&&t.closest(".card"); if(!card) return null;
+    for(let n=t;n&&n!==card;n=n.parentElement){
+      if(n.scrollHeight>n.clientHeight+2&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&getComputedStyle(n).opacity!=="0") return n; }
+    return null; }
+  vp.addEventListener("wheel",e=>{ if(e.altKey&&e.target.closest(".card")) return;
+    if(!e.ctrlKey){ const sc=scroller(e.target); /* scroll the list once it is big enough to read; ctrl/pinch still zooms */
+      if(sc){ const card=sc.closest(".card"); if(+card.dataset.lvl>0||card.offsetWidth*CV().s>=360) return; } }
+    e.preventDefault(); cancelAnimationFrame(fl);
     zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?.012:.0016))); },{passive:false});
-  vp.addEventListener("dblclick",e=>{ if(e.target.closest("button,input,select,a,textarea")) return; const card=e.target.closest(".card");
+  vp.addEventListener("dblclick",e=>{ const at=document.elementFromPoint(e.clientX,e.clientY)||e.target; if(at.closest("button,input,select,a,textarea")) return; const card=at.closest(".card");
     if(!card) return fitView(true); const p=CV().pos[card.dataset.widget], T=viewFor(p.x,p.y,p.w,p.h,70,14);
     if(Math.abs(T.s-CV().s)<.06*T.s) fitView(true); else flyTo(T); });
   addEventListener("keydown",e=>{ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.ctrlKey||e.metaKey||$("#settingsOverlay.open")) return;
@@ -1639,7 +1736,9 @@
   const SUB={}, tl=(n,v,u)=>`<div class="tile"><span class="xm">${n}</span><b class="xmono" style="font-size:22px">${v}</b><span class="xm">${u||""}</span></div>`;
   function levels(){ const s=CV().s;
     world.querySelectorAll(":scope>.card").forEach(el=>{ if(el.style.display==="none") return;
-      const m=Math.min(el.offsetWidth*s,el.offsetHeight*s*1.6), l=m>=1000?2:m>=420?1:0, f=SUB[el.dataset.widget];
+      /* r = 1 means the widget fills the screen (what double-click does) */
+      const m=Math.min(el.offsetWidth*s,el.offsetHeight*s*1.6), r=s/viewFor(0,0,el.offsetWidth,el.offsetHeight,70,14).s,
+        l=r>=1.9&&m>=Math.min(1400,innerWidth*2)?2:r>=.92&&m>=Math.min(650,innerWidth*.9)?1:0, f=SUB[el.dataset.widget];
       if(el.dataset.lvl!==String(l)){ el.dataset.lvl=l; el.classList.toggle("lvl1",l>0&&!!f); if(f&&l>0) f($(".sub",el),l,el); } }); }
   const refreshSub=k=>{ const el=$("#widget-"+k); if(el&&+el.dataset.lvl>0&&SUB[k]) SUB[k]($(".sub",el),+el.dataset.lvl,el); };
   addEventListener("twdata",()=>refreshSub("twitch"));
@@ -1672,11 +1771,170 @@
       b.innerHTML='<div class="tiles">'+it.map((s,i)=>{ let dm=""; try{ dm=new URL(s.url).hostname.replace(/^www\./,""); }catch(e){}
         return `<a class="tile" href="${/^https?:\/\//.test(s.url||"")?qa(s.url):"https://news.ycombinator.com/item?id="+s.id}" target="_blank" rel="noopener"><span class="xm">#${i+1}${dm?" · "+esc(dm):""}</span><b>${esc(s.title)}</b><span class="xm xmono">▲ ${s.score} · 💬 ${s.descendants||0}${l>1?" · by "+esc(s.by):""}</span></a>`; }).join("")+"</div>";
     }catch(e){ b.innerHTML=ERR; } };
-  SUB.worldclock=(b,l)=>{ const Z=["Los Angeles|America/Los_Angeles","Denver|America/Denver","New York|America/New_York","São Paulo|America/Sao_Paulo","London|Europe/London","Paris|Europe/Paris","Cairo|Africa/Cairo","Dubai|Asia/Dubai","Mumbai|Asia/Kolkata","Singapore|Asia/Singapore","Tokyo|Asia/Tokyo","Sydney|Australia/Sydney"].map(x=>x.split("|"));
-    const draw=()=>{ b.innerHTML='<div class="tiles">'+Z.map(([n,z])=>`<div class="tile"><span class="xm">${n}</span><b class="xmono" style="font-size:${l>1?28:22}px">${new Date().toLocaleTimeString([],{timeZone:z,hour:"numeric",minute:"2-digit",hour12:!state.layout.clock24})}</b><span class="xm">${new Date().toLocaleDateString([],{timeZone:z,weekday:"short",month:"short",day:"numeric"})}</span></div>`).join("")+"</div>"; };
-    draw(); clearInterval(b._t); b._t=setInterval(draw,5000); };
   SUB.moon=b=>{ const S=29.53059, q=S/4, base=Date.UTC(2000,0,6,18,14), n0=Math.ceil((Date.now()-base)/864e5/q), N=["🌑 New moon","🌓 First quarter","🌕 Full moon","🌗 Last quarter"];
     b.innerHTML='<div class="tiles">'+Array.from({length:8},(_,i)=>{ const n=n0+i, d=new Date(base+n*q*864e5); return `<div class="tile"><b>${N[((n%4)+4)%4]}</b><span class="xm">${d.toLocaleDateString([],{weekday:"short",month:"long",day:"numeric"})}</span></div>`; }).join("")+"</div>"; };
+
+  SUB.steam=(b,l)=>{
+    if(!b._built){ b._built=true; b.innerHTML=stChips()+'<div class="tiles"></div><div class="st-status"></div>'; b.addEventListener("click",stClick); b.addEventListener("scroll",stScroll); if(!ST.page) steamLoad(false); }
+    b.classList.toggle("st-big",l>1); steamSubDraw(b); };
+  SUB.countdown=b=>{ const draw=()=>{ const a=upcoming(), y=b.scrollTop;
+      b.innerHTML=a.length?'<div class="tiles">'+a.map(e=>`<div class="tile"><b>${esc(e.title)}</b><span class="xmono" style="font-size:22px;color:var(--accent)">${until(e)}</span><span class="xm">${whenText(e)}</span></div>`).join("")+"</div>":'<div class="xm">Nothing coming up. Add an event in the Calendar widget.</div>';
+      b.scrollTop=y; };
+    draw(); clearInterval(b._t); b._t=setInterval(draw,1000); };
+
+  /* ---------- Seasons ---------- */
+  const SEASONS={auto:["🗓️","Auto"],spring:["🌸","Spring"],summer:["☀️","Summer"],fall:["🍂","Fall"],winter:["❄️","Winter"],off:["🚫","Off"]};
+  function currentSeason(){
+    const pick=xs("season","auto"); if(pick!=="auto") return pick;
+    let m=new Date().getMonth(); if(state.weather.lat<0) m=(m+6)%12;
+    return m<2||m===11?"winter":m<5?"spring":m<8?"summer":"fall";
+  }
+  const seasons=(function(){
+    const back=document.createElement("canvas"), front=document.createElement("canvas");
+    back.id="season-back"; front.id="season-front"; back.setAttribute("aria-hidden","true"); front.setAttribute("aria-hidden","true");
+    document.body.append(back,front);
+    const b=back.getContext("2d"), f=front.getContext("2d"), still=matchMedia("(prefers-reduced-motion:reduce)");
+    let W=0,H=0,kind="",parts=[],streaks=[],t=0,last=0,raf=0;
+    const R=(a,z)=>a+Math.random()*(z-a), TAU=Math.PI*2;
+    function sprite(size,paint){ const c=document.createElement("canvas"); c.width=c.height=size; const x=c.getContext("2d"); x.translate(size/2,size/2); paint(x,size/2); return c; }
+    const dot=rgb=>sprite(64,(x,r)=>{ const g=x.createRadialGradient(0,0,0,0,0,r); g.addColorStop(0,`rgba(${rgb},1)`); g.addColorStop(.35,`rgba(${rgb},.85)`); g.addColorStop(1,`rgba(${rgb},0)`); x.fillStyle=g; x.fillRect(-r,-r,r*2,r*2); });
+    const snowDot=dot("235,245,255"), mote=dot("255,214,130");
+    const crystal=sprite(64,(x,r)=>{ x.strokeStyle="rgba(230,244,255,.95)"; x.lineWidth=2.4; x.lineCap="round";
+      for(let i=0;i<6;i++){ x.rotate(TAU/6); x.beginPath(); x.moveTo(0,0); x.lineTo(0,-r+3); x.moveTo(0,-r*.55); x.lineTo(r*.22,-r*.75); x.moveTo(0,-r*.55); x.lineTo(-r*.22,-r*.75); x.stroke(); } });
+    const leaf=(a,z)=>sprite(64,(x,r)=>{ const g=x.createLinearGradient(-r,-r,r,r); g.addColorStop(0,a); g.addColorStop(1,z); x.fillStyle=g;
+      x.beginPath(); x.moveTo(0,-r+3); x.bezierCurveTo(r*.85,-r*.45,r*.7,r*.45,0,r*.7); x.bezierCurveTo(-r*.7,r*.45,-r*.85,-r*.45,0,-r+3); x.fill();
+      x.strokeStyle="rgba(70,30,8,.55)"; x.lineWidth=1.6; x.beginPath(); x.moveTo(0,-r*.7); x.lineTo(0,r-2);
+      for(const y of [-.3,0,.3]){ x.moveTo(0,r*y); x.lineTo(r*.34,r*(y-.22)); x.moveTo(0,r*y); x.lineTo(-r*.34,r*(y-.22)); } x.stroke(); });
+    const leaves=[leaf("#ffb02e","#d9480f"),leaf("#e8590c","#8f1d0e"),leaf("#ffd43b","#e67700"),leaf("#c2571a","#6b2a0c")];
+    const petal=sprite(48,(x,r)=>{ const g=x.createLinearGradient(0,-r,0,r); g.addColorStop(0,"#fff0f6"); g.addColorStop(1,"#f783ac"); x.fillStyle=g;
+      x.beginPath(); x.moveTo(0,r-3); x.bezierCurveTo(-r,r*.1,-r*.6,-r,-r*.15,-r*.7); x.lineTo(0,-r*.45); x.lineTo(r*.15,-r*.7); x.bezierCurveTo(r*.6,-r,r,r*.1,0,r-3); x.fill(); });
+
+    function make(front,anywhere){
+      const z=front?R(.85,1):R(.2,.8);
+      const p={front,z,x:R(0,W),y:anywhere?R(0,H):-40,a:R(0,TAU),va:R(-1.2,1.2),ph:R(0,TAU),flip:R(1,3)};
+      if(kind==="winter"){ p.ice=front||Math.random()<.08; p.size=p.ice?R(12,22):R(3,11)*(.4+z); p.vy=18+z*55; p.img=p.ice?crystal:snowDot; p.alpha=front?.75:.35+z*.6; }
+      else if(kind==="fall"){ p.size=front?R(24,36):R(12,28)*(.5+z); p.vy=25+z*40; p.img=leaves[Math.random()*4|0]; p.alpha=front?.95:.55+z*.4; }
+      else if(kind==="spring"){ p.size=front?R(14,20):R(8,16)*(.5+z); p.vy=20+z*35; p.img=petal; p.alpha=.45+z*.5; }
+      else { p.size=R(2,9); p.vy=-R(4,16); p.img=mote; p.alpha=R(.2,.7); p.y=anywhere?p.y:H+20; }
+      return p;
+    }
+    const newStreak=anywhere=>({x:anywhere?R(-W*.3,W):-R(200,600),y:R(0,H),len:R(120,320),v:R(260,620),amp:R(8,34),a:R(.14,.34),curl:Math.random()<.3});
+    function build(){
+      parts=[]; streaks=[];
+      const k=Math.min(1.3,Math.max(.4,W*H/1.3e6));
+      const [n,nf]={winter:[220,9],fall:[55,5],spring:[60,4],summer:[55,0]}[kind]||[0,0];
+      for(let i=0;i<n*k;i++) parts.push(make(false,true));
+      for(let i=0;i<nf*k;i++) parts.push(make(true,true));
+      if(kind==="fall") for(let i=0;i<14*k;i++) streaks.push(newStreak(true));
+    }
+    function drawSun(){
+      const x=W*.9, y=H*.12, r=Math.max(34,Math.min(W,H)*.065), pulse=1+Math.sin(t*.8)*.04;
+      b.save(); b.globalCompositeOperation="lighter";
+      const glow=(rad,stops)=>{ const g=b.createRadialGradient(x,y,0,x,y,rad); stops.forEach(s=>g.addColorStop(s[0],s[1])); b.fillStyle=g; b.fillRect(x-rad,y-rad,rad*2,rad*2); };
+      glow(Math.max(W,H)*.85,[[0,"rgba(255,170,60,.28)"],[.35,"rgba(255,130,40,.09)"],[1,"rgba(255,120,30,0)"]]);
+      b.translate(x,y);
+      for(let layer=0;layer<2;layer++){
+        b.save(); b.rotate(t*(layer?-.035:.05));
+        const n=layer?9:14, len=r*(layer?9:6);
+        for(let i=0;i<n;i++){ b.rotate(TAU/n); const l=len*(.75+.25*Math.sin(t*.7+i*2.3));
+          const g=b.createLinearGradient(0,0,l,0); g.addColorStop(0,"rgba(255,205,110,.22)"); g.addColorStop(1,"rgba(255,170,60,0)");
+          b.fillStyle=g; b.beginPath(); b.moveTo(0,0); b.lineTo(l,-l*.045); b.lineTo(l,l*.045); b.fill(); }
+        b.restore();
+      }
+      b.translate(-x,-y);
+      glow(r*3.4*pulse,[[0,"rgba(255,230,160,.85)"],[.3,"rgba(255,180,70,.42)"],[1,"rgba(255,140,40,0)"]]);
+      glow(r*1.15*pulse,[[0,"rgba(255,255,240,1)"],[.7,"rgba(255,224,130,1)"],[1,"rgba(255,180,60,0)"]]);
+      /* lens flares toward the middle of the screen */
+      [[.28,.35,"255,190,90"],[.52,.18,"255,120,120"],[.72,.55,"140,200,255"]].forEach(([d,s,c])=>{
+        const fx=x+(W/2-x)*d*1.7, fy=y+(H/2-y)*d*1.7;
+        b.fillStyle=`rgba(${c},.055)`; b.beginPath(); b.arc(fx,fy,r*s*1.6,0,TAU); b.fill(); });
+      b.restore();
+    }
+    function drawDrift(){
+      for(const [h,a,off] of [[46,.10,0],[26,.18,2.4]]){
+        b.fillStyle=`rgba(225,238,255,${a})`; b.beginPath(); b.moveTo(0,H);
+        for(let x=0;x<=W+40;x+=40) b.lineTo(x,H-h*(.65+.35*Math.sin(x*.006+off)+.12*Math.sin(x*.021+off*3)));
+        b.lineTo(W,H); b.fill();
+      }
+    }
+    function frame(dt){
+      t+=dt; b.clearRect(0,0,W,H); f.clearRect(0,0,W,H);
+      /* slow gusts: mostly calm, sometimes a strong push */
+      const gust=Math.pow(Math.max(0,Math.sin(t*.37)*.6+Math.sin(t*.91)*.4),2);
+      const wind=kind==="winter"?14+Math.sin(t*.23)*22+gust*50 : kind==="fall"?70+gust*260 : kind==="spring"?28+gust*70 : 6;
+      if(kind==="summer") drawSun();
+      if(kind==="winter") drawDrift();
+      if(kind==="fall"){
+        b.lineCap="round";
+        streaks.forEach((s,i)=>{
+          s.x+=s.v*(.6+gust*1.6)*dt; if(s.x-s.len>W) streaks[i]=newStreak(false);
+          const g=b.createLinearGradient(s.x-s.len,0,s.x,0); g.addColorStop(0,"rgba(255,235,210,0)"); g.addColorStop(.7,`rgba(255,235,210,${s.a*(.6+gust)})`); g.addColorStop(1,"rgba(255,235,210,0)");
+          b.strokeStyle=g; b.lineWidth=1.8; b.beginPath();
+          const y=k=>s.y+Math.sin((s.x-s.len*(1-k))*.009)*s.amp;
+          b.moveTo(s.x-s.len,y(0)); for(let k=.1;k<=1.001;k+=.1) b.lineTo(s.x-s.len*(1-k),y(k));
+          if(s.curl) b.arc(s.x,y(1)-9,9,Math.PI/2,-Math.PI*.9,true);
+          b.stroke();
+        });
+      }
+      parts.forEach((p,i)=>{
+        const sway=Math.sin(t*1.3+p.ph);
+        p.x+=(wind*(.3+p.z)+sway*(kind==="summer"?10:22))*dt;
+        p.y+=(p.vy+(kind==="fall"?Math.sin(t*2.1+p.ph)*30-gust*45*p.z:0))*dt;
+        p.a+=p.va*dt*(1+gust*2);
+        if(p.y>H+40||(kind==="summer"&&p.y<-30)) parts[i]=p=make(p.front,false);
+        if(p.x>W+40) p.x=-30; else if(p.x<-40) p.x=W+30;
+        const c=p.front?f:b;
+        c.globalAlpha=p.alpha*(kind==="summer"?.55+.45*Math.sin(t*1.7+p.ph):1);
+        c.save(); c.translate(p.x,p.y);
+        if(kind!=="summer"&&(kind!=="winter"||p.ice)) c.rotate(p.a);
+        if(kind==="fall"||kind==="spring") c.scale(Math.max(.15,Math.abs(Math.cos(t*p.flip+p.ph))),1);
+        c.drawImage(p.img,-p.size/2,-p.size/2,p.size,p.size);
+        c.restore(); c.globalAlpha=1;
+      });
+    }
+    function loop(now){ const dt=Math.min(.05,(now-last)/1000||.016); last=now; frame(dt); raf=requestAnimationFrame(loop); }
+    function start(){ cancelAnimationFrame(raf); b.clearRect(0,0,W,H); f.clearRect(0,0,W,H); if(kind==="off") return;
+      if(still.matches) frame(0); else raf=requestAnimationFrame(loop); }
+    function size(){ const d=Math.min(1.5,devicePixelRatio||1); W=innerWidth; H=innerHeight;
+      [back,front].forEach(c=>{ c.width=W*d; c.height=H*d; c.getContext("2d").setTransform(d,0,0,d,0,0); }); build(); start(); }
+    addEventListener("resize",size); still.addEventListener("change",start);
+    return { set(k){ if(k===kind) return; kind=k; size(); } };
+  })();
+  function applySeason(){
+    const pick=xs("season","auto"), now=currentSeason();
+    seasons.set(now);
+    const btn=$("#seasonBtn"); if(btn) btn.textContent=(SEASONS[now]||SEASONS.off)[0]+" "+(pick==="auto"?"Auto":SEASONS[pick][1]);
+    const sel=$("#seasonSelect"); if(sel) sel.value=pick;
+  }
+  function setSeason(k){ xs("season","auto"); state.x.season=k; sv(); applySeason(); }
+
+  /* edit mode */
+  let editing=false;
+  const addMenu=document.createElement("div"); addMenu.id="addMenu"; document.body.appendChild(addMenu);
+  const editBtn=document.createElement("button"), addBtn=document.createElement("button"), seasonBtn=document.createElement("button");
+  editBtn.className="tx"; editBtn.id="editBtn"; editBtn.title="Edit layout (E)"; editBtn.textContent="✎ Edit";
+  addBtn.className="tx edit-only"; addBtn.textContent="+ Widget";
+  seasonBtn.className="tx"; seasonBtn.id="seasonBtn"; seasonBtn.title="Change season";
+  bar.append(seasonBtn,addBtn,editBtn);
+  const arrBtn=bar.querySelector("[data-a=arr]"); arrBtn.classList.add("edit-only");
+  function setEditing(on){ editing=on; document.documentElement.classList.toggle("editing",on); mode=null; hideMenu(); addMenu.classList.remove("open");
+    editBtn.classList.toggle("on",on); editBtn.textContent=on?"✓ Done":"✎ Edit"; $("#cvArrange").disabled=!on;
+    tip.textContent=on?"Drag widgets to move them · pull a corner to resize · ✕ removes":"Layout locked · press Edit to move widgets";
+    tip.classList.remove("gone"); clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.add("gone"),5000); }
+  editBtn.onclick=()=>setEditing(!editing);
+  function fillAdd(){ const off=state.layout.order.filter(k=>WIDGET_META[k]&&!state.layout.visible[k]);
+    addMenu.innerHTML=off.map(k=>`<button class="btn" data-add="${k}">${WIDGET_META[k].icon} ${WIDGET_META[k].label}</button>`).join("")||'<div class="xm">Every widget is already on your dashboard.</div>'; }
+  addBtn.onclick=()=>{ fillAdd(); addMenu.classList.toggle("open"); };
+  addMenu.onclick=e=>{ const k=e.target.dataset.add; if(!k) return; state.layout.visible[k]=true; delete CV().pos[k]; applyLayout(); renderLayoutSettings(); save(true); addMenu.classList.remove("open"); zoomWidget(k); };
+  vp.addEventListener("click",e=>{ const b=e.target.closest(".rm"); if(!b||!editing) return; e.stopPropagation();
+    state.layout.visible[b.closest(".card").dataset.widget]=false; applyLayout(); renderLayoutSettings(); save(true); });
+  const SEASON_ORDER=Object.keys(SEASONS);
+  seasonBtn.onclick=()=>setSeason(SEASON_ORDER[(SEASON_ORDER.indexOf(xs("season","auto"))+1)%SEASON_ORDER.length]);
+  $("#seasonSelect").onchange=e=>setSeason(e.target.value);
+  addEventListener("keydown",e=>{ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey||$("#settingsOverlay.open")) return;
+    if(e.key==="e"||e.key==="E") setEditing(!editing); else if(e.key==="Escape"&&editing) setEditing(false); });
+  addEventListener("resize",schedLevels);
+  setEditing(false);
 
   applyView();
 
@@ -1703,8 +1961,22 @@
   }
   mountExt();
 
+  /* one-time upgrade of a saved dashboard */
+  if(!state.x.rise){
+    state.x.rise=1;
+    ["todo","pomodoro","worldclock","device","breathing"].forEach(k=>{
+      state.layout.order=state.layout.order.filter(x=>x!==k); delete state.layout.visible[k]; delete state.layout.widths[k]; delete CV().pos[k]; delete CV().th[k]; });
+    delete state.x.todo;
+    state.layout.visible.countdown=state.layout.visible.steam=true;
+    state.layout.widths.steam=state.layout.widths.steam||8;
+    const old=state.x.cd;   /* carry the old single countdown into the calendar */
+    if(old&&old.d){ (state.calendarEvents[old.d]=state.calendarEvents[old.d]||[]).push({id:"ev"+Date.now(),title:old.n,time:""}); delete state.x.cd; }
+    CV().init=0; save();
+  }
   parseImplicitToken();
   renderEverything();
+  applySeason();
+  setInterval(applySeason, 60*60*1000);
   setInterval(tick, 1000);
   setInterval(updateGreeting, 60000);
   setInterval(renderTwitchWidget, 3*60*1000);
